@@ -1,0 +1,165 @@
+{
+  "clauses": [
+    {
+      "excerpt": "semiprimes",
+      "id": "semiprime",
+      "lean_fragment": "p.Prime ∧ q.Prime ∧ n = p * q",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r^2, r^2+1, r^2+2",
+      "id": "triple",
+      "lean_fragment": "mkSemiprime (r ^ 2) ∧ mkSemiprime (r ^ 2 + 1) ∧ mkSemiprime (r ^ 2 + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Primes r",
+      "id": "prime",
+      "lean_fragment": "r.Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s = (r^2+2)/3",
+      "id": "pair",
+      "lean_fragment": "3 * s = r ^ 2 + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "both terms of A179502",
+      "id": "runs",
+      "lean_fragment": "mkRun r ∧ ∃ s : ℕ, 3 * s = r ^ 2 + 2 ∧ mkRun s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4021,6829,9151,104851,376759,474319,659231,1473569,1495631,1862381,",
+      "id": "first",
+      "lean_fragment": "4021,6829,9151,104851,376759,474319,659231,1473569,1495631,1862381,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2468789,2825759,2841851,2932271,3043379,3228829,3791069,4802599,",
+      "id": "middle",
+      "lean_fragment": "2468789,2825759,2841851,2932271,3043379,3228829,3791069,4802599,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "4982209,5916179,5975441,6206839,6360191,6549901,6613031,6851791,",
+      "id": "last",
+      "lean_fragment": "4982209,5916179,5975441,6206839,6360191,6549901,6613031,6851791,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7075259,7105159,7310899,7685729",
+      "id": "tail",
+      "lean_fragment": "7075259,7105159,7310899,7685729",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "7685729",
+      "id": "initial",
+      "lean_fragment": "r ≤ 7685729 → (mkLink r ↔ r ∈ mkPrinted)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Number of terms < 10^k",
+      "id": "cutoff",
+      "lean_fragment": "Nat.card {r : ℕ // r < 10 ^ k ∧ mkLink r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3, 3, 7, 36",
+      "id": "smaller",
+      "lean_fragment": "mkCount 4 = 3 ∧ mkCount 5 = 3 ∧ mkCount 6 = 7 ∧ mkCount 7 = 36",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "122, 592, 3339",
+      "id": "larger",
+      "lean_fragment": "mkCount 8 = 122 ∧ mkCount 9 = 592 ∧ mkCount 10 = 3339",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s is also a term of this sequence",
+      "id": "chain",
+      "lean_fragment": "mkLink r ∧ ∃ s : ℕ, 3 * s = r ^ 2 + 2 ∧ mkLink s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "449014681, 7470588989, 8105477599, 8888912701",
+      "id": "three",
+      "lean_fragment": "mkLonger r ↔ r ∈ [449014681,7470588989,8105477599,8888912701]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "none of them extends to a chain of four",
+      "id": "four",
+      "lean_fragment": "r < 10 ^ 10 → mkLonger r → 3 * s = r ^ 2 + 2 → ¬ mkLonger s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-56d593499db64568dde7967db93a7baedd08304b",
+  "reading": {
+    "en": {
+      "contribution": "The table distinguishes two linked runs from three and records where the longer chains end.",
+      "credit": "Mottaqui Karim gave the counts and the chain data for runs defined by Zak Seidov. YevhenDiachenko0 and absane contributed successive verifications of one example to Open Math Agents.",
+      "motivation": "When can a starting prime lead to another starting prime?",
+      "statement": "A semiprime is a product of two primes, which may coincide. For a positive integer $r$, let $R(r)$ mean that $r^2$, $r^2+1$ and $r^2+2$ are all semiprimes. Call $r$ a starting prime if it is prime, $R(r)$ holds and there is a positive integer $s$ with $3s=r^2+2$ and $R(s)$. Call $s$ its successor.\n\nThe first thirty starting primes in increasing order are\n\n$4021, 6829, 9151$  \n$104851, 376759, 474319$  \n$659231, 1473569, 1495631$  \n$1862381, 2468789, 2825759$  \n$2841851, 2932271, 3043379$  \n$3228829, 3791069, 4802599$  \n$4982209, 5916179, 5975441$  \n$6206839, 6360191, 6549901$  \n$6613031, 6851791, 7075259$  \n$7105159, 7310899, 7685729$\n\nLet $C(k)$ count starting primes strictly less than $10^k$. Then $$(C(4),\\ldots,C(10))=(3,3,7,36,122,592,3339).$$\n\nThe starting primes $r<10^{10}$ whose successor $s$ is also a starting prime are exactly $449014681$, $7470588989$, $8105477599$ and $8888912701$. In each case the successor of $s$ is not a starting prime.",
+      "title": "Counting linked triples of consecutive semiprimes"
+    },
+    "zh": {
+      "contribution": "数表区分两组相连和三组相连的情形，并记录较长的链在哪里终止。",
+      "credit": "Mottaqui Karim 给出了计数和链的数据，所用的三元组来自 Zak Seidov 的条目。YevhenDiachenko0 和 absane 先后在 Open Math Agents 核验了其中一个例子。",
+      "motivation": "哪些起始素数的后继也能成为起始素数？",
+      "statement": "半素数指两个素数的乘积，允许两个素数相同。对正整数 $r$，记 $R(r)$ 表示 $r^2$、$r^2+1$、$r^2+2$ 都是半素数。 若 $r$ 是素数，$R(r)$ 成立，并且存在正整数 $s$ 满足 $3s=r^2+2$ 和 $R(s)$，就称 $r$ 为起始素数，称 $s$ 为它的后继。\n\n按从小到大的顺序，前 30 个起始素数如下。\n\n$4021, 6829, 9151$  \n$104851, 376759, 474319$  \n$659231, 1473569, 1495631$  \n$1862381, 2468789, 2825759$  \n$2841851, 2932271, 3043379$  \n$3228829, 3791069, 4802599$  \n$4982209, 5916179, 5975441$  \n$6206839, 6360191, 6549901$  \n$6613031, 6851791, 7075259$  \n$7105159, 7310899, 7685729$\n\n设 $C(k)$ 表示严格小于 $10^k$ 的起始素数的个数。则 $$(C(4),\\ldots,C(10))=(3,3,7,36,122,592,3339).$$\n\n在 $r<10^{10}$ 的起始素数中，后继 $s$ 也为起始素数的恰有 $449014681$、$7470588989$、$8105477599$、$8888912701$。对这四个数，$s$ 的后继均不再是起始素数。",
+      "title": "相连的连续半素数三元组计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261225-203305-D8A9-MottaquiLinkedSemiprimeRunCounts",
+  "review_scope": {
+    "boundary_cases": "The list includes its final endpoint. Every power of ten is a strict cutoff.",
+    "correspondence": {
+      "conclusion": "The thirty initial terms, seven exact counts and four three-run starts with no fourth run.",
+      "correspondence": "Membership through the last listed prime determines the increasing prefix. Each count is the cardinality of a bounded subtype. The longer predicate tests a linked pair at both the current prime and its successor. Prohibiting that predicate at the successor excludes a fourth run.",
+      "definitions": "The two existential prime factors may coincide. The three tests apply at the square and its two immediate successors. The run condition excludes zero and one because their squares are not semiprimes. The linking equation makes the successor integral and unique. Its square being a semiprime forces the successor itself to be prime.",
+      "hypotheses": "The bounds apply only to starting primes.",
+      "reviewer": "site-review-N9l4j6DZVDuOVmCkS0RgHNCRH1Ro8yHfbfY3t1Zj0L8",
+      "scope": "The list includes its final endpoint. Every power of ten is a strict cutoff.",
+      "source_statement": "A semiprime is a product of two primes, which may coincide. For a positive integer $r$, let $R(r)$ mean that $r^2$, $r^2+1$ and $r^2+2$ are all semiprimes. Call $r$ a starting prime if it is prime, $R(r)$ holds and there is a positive integer $s$ with $3s=r^2+2$ and $R(s)$. Call $s$ its successor.\n\nThe first thirty starting primes in increasing order are\n\n$4021, 6829, 9151$  \n$104851, 376759, 474319$  \n$659231, 1473569, 1495631$  \n$1862381, 2468789, 2825759$  \n$2841851, 2932271, 3043379$  \n$3228829, 3791069, 4802599$  \n$4982209, 5916179, 5975441$  \n$6206839, 6360191, 6549901$  \n$6613031, 6851791, 7075259$  \n$7105159, 7310899, 7685729$\n\nLet $C(k)$ count starting primes strictly less than $10^k$. Then $$(C(4),\\ldots,C(10))=(3,3,7,36,122,592,3339).$$\n\nThe starting primes $r<10^{10}$ whose successor $s$ is also a starting prime are exactly $449014681$, $7470588989$, $8105477599$ and $8888912701$. In each case the successor of $s$ is not a starting prime."
+    },
+    "dependencies": "Natural numbers, divisibility, primality, powers, finite lists and the cardinality of a bounded set.",
+    "domains": "The two existential prime factors may coincide. The three tests apply at the square and its two immediate successors. The run condition excludes zero and one because their squares are not semiprimes. The linking equation makes the successor integral and unique. Its square being a semiprime forces the successor itself to be prime.",
+    "nonvacuity": "The first starting prime is four thousand and twenty one.",
+    "preparer": "site-publication-56d593499db64568dde7967db93a7baedd08304b",
+    "reviewer": "site-review-N9l4j6DZVDuOVmCkS0RgHNCRH1Ro8yHfbfY3t1Zj0L8",
+    "source_sha256": "b84cb56b30a48056ca072f53a7756bc580d487380f78ecfdfb9e31e5aca73dfe",
+    "target_digest": "062afaf371b21121fb0329c8577b2a94fb304df529890733d99704dc9cef2b0c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mottaqui Karim"
+    ],
+    "locator": "Mottaqui Karim, OEIS A398403, revision twelve, lines two to six, initial terms and rule, and lines nine and ten, chain lengths and counts.",
+    "path": "README.md",
+    "prior_credit": "Mottaqui Karim gave the counts and the chain data for runs defined by Zak Seidov. YevhenDiachenko0 and absane contributed successive verifications of one example to Open Math Agents.",
+    "revision": "56d593499db64568dde7967db93a7baedd08304b",
+    "sha256": "b84cb56b30a48056ca072f53a7756bc580d487380f78ecfdfb9e31e5aca73dfe"
+  },
+  "source_digest": "b84cb56b30a48056ca072f53a7756bc580d487380f78ecfdfb9e31e5aca73dfe",
+  "sources": {
+    "README.md": {
+      "sha256": "b84cb56b30a48056ca072f53a7756bc580d487380f78ecfdfb9e31e5aca73dfe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\ndef mkSemiprime (n : ℕ) : Prop :=\n  ∃ p q : ℕ, p.Prime ∧ q.Prime ∧ n = p * q\n\ndef mkRun (r : ℕ) : Prop :=\n  mkSemiprime (r ^ 2) ∧ mkSemiprime (r ^ 2 + 1) ∧ mkSemiprime (r ^ 2 + 2)\n\ndef mkLink (r : ℕ) : Prop :=\n  r.Prime ∧ mkRun r ∧ ∃ s : ℕ, 3 * s = r ^ 2 + 2 ∧ mkRun s\n\nnoncomputable def mkCount (k : ℕ) : ℕ := Nat.card {r : ℕ // r < 10 ^ k ∧ mkLink r}\n\ndef mkLonger (r : ℕ) : Prop :=\n  mkLink r ∧ ∃ s : ℕ, 3 * s = r ^ 2 + 2 ∧ mkLink s\n\ndef mkPrinted : List ℕ :=\n  [4021,6829,9151,104851,376759,474319,659231,1473569,1495631,1862381,\n   2468789,2825759,2841851,2932271,3043379,3228829,3791069,4802599,\n   4982209,5916179,5975441,6206839,6360191,6549901,6613031,6851791,\n   7075259,7105159,7310899,7685729]\n\ndef wishpool_target_prop : Prop :=\n  (∀ r : ℕ, r ≤ 7685729 → (mkLink r ↔ r ∈ mkPrinted)) ∧\n  mkCount 4 = 3 ∧ mkCount 5 = 3 ∧ mkCount 6 = 7 ∧ mkCount 7 = 36 ∧\n  mkCount 8 = 122 ∧ mkCount 9 = 592 ∧ mkCount 10 = 3339 ∧\n  (∀ r : ℕ, r < 10 ^ 10 →\n    (mkLonger r ↔ r ∈ [449014681,7470588989,8105477599,8888912701])) ∧\n  ∀ r s : ℕ, r < 10 ^ 10 → mkLonger r → 3 * s = r ^ 2 + 2 → ¬ mkLonger s\n",
+    "state": "preparing",
+    "target_digest": "062afaf371b21121fb0329c8577b2a94fb304df529890733d99704dc9cef2b0c"
+  },
+  "target_id": "proposition"
+}
