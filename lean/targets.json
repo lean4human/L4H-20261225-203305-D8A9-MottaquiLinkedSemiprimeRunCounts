@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261225-203305-D8A9-MottaquiLinkedSemiprimeRunCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "062afaf371b21121fb0329c8577b2a94fb304df529890733d99704dc9cef2b0c",
+      "source": {
+        "revision": "56d593499db64568dde7967db93a7baedd08304b",
+        "path": "README.md",
+        "sha256": "b84cb56b30a48056ca072f53a7756bc580d487380f78ecfdfb9e31e5aca73dfe",
+        "authors": [
+          "Mottaqui Karim"
+        ],
+        "locator": "Mottaqui Karim, OEIS A398403, revision twelve, lines two to six, initial terms and rule, and lines nine and ten, chain lengths and counts.",
+        "prior_credit": "Mottaqui Karim gave the counts and the chain data for runs defined by Zak Seidov. YevhenDiachenko0 and absane contributed successive verifications of one example to Open Math Agents."
+      },
+      "reading": {
+        "en": {
+          "statement": "A semiprime is a product of two primes, which may coincide. For a positive integer $r$, let $R(r)$ mean that $r^2$, $r^2+1$ and $r^2+2$ are all semiprimes. Call $r$ a starting prime if it is prime, $R(r)$ holds and there is a positive integer $s$ with $3s=r^2+2$ and $R(s)$. Call $s$ its successor.\n\nThe first thirty starting primes in increasing order are\n\n$4021, 6829, 9151$  \n$104851, 376759, 474319$  \n$659231, 1473569, 1495631$  \n$1862381, 2468789, 2825759$  \n$2841851, 2932271, 3043379$  \n$3228829, 3791069, 4802599$  \n$4982209, 5916179, 5975441$  \n$6206839, 6360191, 6549901$  \n$6613031, 6851791, 7075259$  \n$7105159, 7310899, 7685729$\n\nLet $C(k)$ count starting primes strictly less than $10^k$. Then $$(C(4),\\ldots,C(10))=(3,3,7,36,122,592,3339).$$\n\nThe starting primes $r<10^{10}$ whose successor $s$ is also a starting prime are exactly $449014681$, $7470588989$, $8105477599$ and $8888912701$. In each case the successor of $s$ is not a starting prime.",
+          "title": "Counting linked triples of consecutive semiprimes",
+          "value": "The table distinguishes two linked runs from three and records where the longer chains end."
+        },
+        "zh": {
+          "statement": "半素数指两个素数的乘积，允许两个素数相同。对正整数 $r$，记 $R(r)$ 表示 $r^2$、$r^2+1$、$r^2+2$ 都是半素数。 若 $r$ 是素数，$R(r)$ 成立，并且存在正整数 $s$ 满足 $3s=r^2+2$ 和 $R(s)$，就称 $r$ 为起始素数，称 $s$ 为它的后继。\n\n按从小到大的顺序，前 30 个起始素数如下。\n\n$4021, 6829, 9151$  \n$104851, 376759, 474319$  \n$659231, 1473569, 1495631$  \n$1862381, 2468789, 2825759$  \n$2841851, 2932271, 3043379$  \n$3228829, 3791069, 4802599$  \n$4982209, 5916179, 5975441$  \n$6206839, 6360191, 6549901$  \n$6613031, 6851791, 7075259$  \n$7105159, 7310899, 7685729$\n\n设 $C(k)$ 表示严格小于 $10^k$ 的起始素数的个数。则 $$(C(4),\\ldots,C(10))=(3,3,7,36,122,592,3339).$$\n\n在 $r<10^{10}$ 的起始素数中，后继 $s$ 也为起始素数的恰有 $449014681$、$7470588989$、$8105477599$、$8888912701$。对这四个数，$s$ 的后继均不再是起始素数。",
+          "title": "相连的连续半素数三元组计数",
+          "value": "数表区分两组相连和三组相连的情形，并记录较长的链在哪里终止。"
+        }
+      }
+    }
+  }
 }
